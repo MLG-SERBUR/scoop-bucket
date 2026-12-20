@@ -1,0 +1,19 @@
+on:
+  workflow_dispatch:
+  push:
+    paths: ['bucket/**', '.github/workflows/test.yml']
+name: Test install
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@main
+      - name: Install ffmpeg8 from local manifest
+        shell: pwsh
+        run: |
+          irm get.scoop.sh | iex
+          scoop install .\bucket\ffmpeg8.json
+          ffmpeg8 -version
+          $files = Get-ChildItem "$env:USERPROFILE\scoop\apps\ffmpeg8\current" -Recurse -File
+          $files | ForEach-Object { "$($_.FullName) $([math]::Round($_.Length/1MB))MB" }
+          if ($files.Name -contains 'ffplay.exe' -or $files.Name -contains 'ffprobe.exe') { throw 'extra exes extracted' }

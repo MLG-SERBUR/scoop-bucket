@@ -5,19 +5,15 @@
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-20-12-53/ffmpeg-n8.1.4-43-gfc652537fd-win64-gpl-8.1.zip",
-            "hash": "2508c6a64519c9727c8d27765e7fa0ca2c7644f0cf93c70726b0f7ce51bdceab",
-            "extract_dir": "ffmpeg-n8.1.4-43-gfc652537fd-win64-gpl-8.1"
+            "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-20-12-53/ffmpeg-n8.1.4-43-gfc652537fd-win64-gpl-8.1.zip#/ffmpeg8.bin",
+            "hash": "2508c6a64519c9727c8d27765e7fa0ca2c7644f0cf93c70726b0f7ce51bdceab"
         }
     },
     "bin": [
         [
-            "bin\\ffmpeg.exe",
+            "ffmpeg.exe",
             "ffmpeg8"
         ]
-    ],
-    "post_install": [
-        "Remove-Item \"$dir\\bin\\ffplay.exe\", \"$dir\\bin\\ffprobe.exe\" -Force"
     ],
     "checkver": {
         "url": "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases",
@@ -26,13 +22,18 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/$matchTag/ffmpeg-n$version-win64-gpl-8.1.zip",
-                "extract_dir": "ffmpeg-n$version-win64-gpl-8.1"
+                "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/$matchTag/ffmpeg-n$version-win64-gpl-8.1.zip#/ffmpeg8.bin"
             }
         },
         "hash": {
             "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/$matchTag/checksums.sha256",
             "regex": "$sha256\\s+ffmpeg-n$version-win64-gpl-8\\.1\\.zip"
         }
-    }
+    },
+    "depends": "7zip",
+    "pre_install": [
+        "7z x \"$dir\\ffmpeg8.bin\" \"-o$dir\" -ir!ffmpeg.exe -y | Out-Null",
+        "Move-Item \"$dir\\ffmpeg-*\\bin\\ffmpeg.exe\" \"$dir\\ffmpeg.exe\"",
+        "Remove-Item \"$dir\\ffmpeg8.bin\", \"$dir\\ffmpeg-*\" -Recurse -Force"
+    ]
 }
