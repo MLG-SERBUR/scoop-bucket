@@ -14,15 +14,10 @@
         [
             "bin\\ffmpeg.exe",
             "ffmpeg8"
-        ],
-        [
-            "bin\\ffprobe.exe",
-            "ffprobe8"
-        ],
-        [
-            "bin\\ffplay.exe",
-            "ffplay8"
         ]
+    ],
+    "post_install": [
+        "Remove-Item \"$dir\\bin\\ffplay.exe\", \"$dir\\bin\\ffprobe.exe\" -Force"
     ],
     "checkver": {
         "url": "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases",

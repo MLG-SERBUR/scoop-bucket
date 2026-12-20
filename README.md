@@ -8,5 +8,5 @@ scoop install mlg/ffmpeg8
 ```
 
 - `ffmpeg8`: BtbN FFmpeg 8.1 branch build (nv-codec-headers sdk/13.0,
-  NVENC driver floor 570), aliased shims (`ffmpeg8`, `ffprobe8`,
-  `ffplay8`) so it coexists with the main bucket `ffmpeg`.
+  NVENC driver floor 570), aliased shim (`ffmpeg8` only;
+  ffplay/ffprobe deleted on install) so it coexists with the main bucket `ffmpeg`.
