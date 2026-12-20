@@ -32,8 +32,8 @@
     },
     "depends": "7zip",
     "pre_install": [
-        "7z x \"$dir\\ffmpeg8.bin\" \"-o$dir\" -ir!ffmpeg.exe -y | Out-Null",
+        "Expand-7zipArchive \"$dir\\ffmpeg8.bin\" \"$dir\" -Switches '-ir!ffmpeg.exe' -Removal",
         "Move-Item \"$dir\\ffmpeg-*\\bin\\ffmpeg.exe\" \"$dir\\ffmpeg.exe\"",
-        "Remove-Item \"$dir\\ffmpeg8.bin\", \"$dir\\ffmpeg-*\" -Recurse -Force"
+        "Remove-Item \"$dir\\ffmpeg-*\" -Recurse -Force"
     ]
 }
