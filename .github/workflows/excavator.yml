@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '20 */4 * * *'
 name: Excavator
+permissions:
+  contents: write
 jobs:
   excavate:
     name: Excavate

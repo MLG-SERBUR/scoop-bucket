@@ -13,15 +13,15 @@
     "bin": [
         [
             "bin\\ffmpeg.exe",
-            "ffmpeg-btbn"
+            "ffmpeg8"
         ],
         [
             "bin\\ffprobe.exe",
-            "ffprobe-btbn"
+            "ffprobe8"
         ],
         [
             "bin\\ffplay.exe",
-            "ffplay-btbn"
+            "ffplay8"
         ]
     ],
     "checkver": {
