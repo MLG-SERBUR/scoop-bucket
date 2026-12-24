@@ -1,12 +1,12 @@
 {
-    "version": "8.1.4-43-gfc652537fd",
+    "version": "8.1.4-45-gf8dfad3613",
     "description": "FFmpeg 8.1 branch build by BtbN (nv-codec-headers sdk/13.0, NVENC driver floor 570). Aliased shims avoid colliding with main bucket ffmpeg.",
     "homepage": "https://github.com/BtbN/FFmpeg-Builds",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-20-12-53/ffmpeg-n8.1.4-43-gfc652537fd-win64-gpl-8.1.zip#/ffmpeg8.bin",
-            "hash": "2508c6a64519c9727c8d27765e7fa0ca2c7644f0cf93c70726b0f7ce51bdceab"
+            "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-12-24-14-01/ffmpeg-n8.1.4-45-gf8dfad3613-win64-gpl-8.1.zip#/ffmpeg8.bin",
+            "hash": "9bf7d2ae22d288781bbd7482513df23b7b1dd95b4e0cece97d7bfd0185239945"
         }
     },
     "bin": [
